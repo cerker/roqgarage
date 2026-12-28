@@ -1,0 +1,16 @@
+{! Expects albums: a list of album pages !}
+<ul class="rnr-grid">
+  {#for album in albums}
+  <li>
+    <a class="rnr-card" href="{album.url}">
+      {#if album.image}
+      <img class="rnr-cover" src="{album.image}" alt="" loading="lazy">
+      {#else}
+      <span class="rnr-cover rnr-cover-empty" aria-hidden="true">{album.title}</span>
+      {/if}
+      <span class="rnr-card-title">{album.title}</span>
+      <span class="rnr-card-meta">{album.data.artist}{#if album.data.year??} · {album.data.year}{/if}</span>
+    </a>
+  </li>
+  {/for}
+</ul>

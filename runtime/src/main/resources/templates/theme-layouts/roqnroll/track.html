@@ -1,0 +1,32 @@
+---
+layout: main
+---
+{#let album=site.document(page.data.album)}
+<article class="rnr-album">
+  <div class="rnr-sleeve">
+    <a href="{album.url}">
+      {#if album.image}
+      <img class="rnr-cover" src="{album.image}" alt="Cover of {album.title}">
+      {#else}
+      <span class="rnr-cover rnr-cover-empty">{album.title}</span>
+      {/if}
+    </a>
+  </div>
+  <div class="rnr-details">
+    <h1>{page.title}</h1>
+    <p class="rnr-by">from <a href="{album.url}">{album.title}</a> by {page.data.artist}</p>
+
+    <roqnroll-player album="{album.title}" {#if album.image}artwork="{album.image}"{/if}>
+      <audio controls preload="none" src="{album.file(page.data.file)}" data-title="{page.title}" data-artist="{page.data.artist}" data-seconds="{page.data.seconds}"></audio>
+    </roqnroll-player>
+
+    {#insert /}
+    {#if page.data.lyrics??}
+    <section aria-labelledby="rnr-lyrics">
+      <h2 id="rnr-lyrics">Lyrics</h2>
+      <p class="rnr-lyrics">{page.data.lyrics}</p>
+    </section>
+    {/if}
+  </div>
+</article>
+{/let}

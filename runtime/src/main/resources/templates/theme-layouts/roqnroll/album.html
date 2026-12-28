@@ -1,0 +1,42 @@
+---
+layout: main
+---
+<article class="rnr-album">
+  <div class="rnr-sleeve">
+    {#if page.image}
+    <img class="rnr-cover" src="{page.image}" alt="Cover of {page.title}">
+    {#else}
+    <span class="rnr-cover rnr-cover-empty" aria-hidden="true">{page.title}</span>
+    {/if}
+  </div>
+  <div class="rnr-details">
+    <h1>{page.title}</h1>
+    <p class="rnr-by">by <a href="{site.document(page.data.artistPage).url}">{page.data.artist}</a></p>
+
+    <roqnroll-player album="{page.title}" {#if page.image}artwork="{page.image}"{/if}>
+      <ol class="rnr-tracks">
+        {#for track in page.data.tracks}
+        {#if track.startsDisc}
+        <li class="rnr-disc">Disc {track.disc}</li>
+        {/if}
+        <li class="rnr-track">
+          <span class="rnr-number">{track.number}</span>
+          <span class="rnr-title">
+            {#if track.page??}<a href="{site.document(track.page).url}">{track.title}</a>{#else}{track.title}{/if}
+            {#if track.guest}<span class="rnr-guest">{track.artist}</span>{/if}
+          </span>
+          <span class="rnr-duration">{track.duration}</span>
+          <audio controls preload="none" src="{page.file(track.file)}" data-title="{track.title}" data-artist="{track.artist}" data-seconds="{track.seconds}"></audio>
+        </li>
+        {/for}
+      </ol>
+    </roqnroll-player>
+
+    {#insert /}
+    <p class="rnr-facts">
+      {#if page.data.year??}<span>Released {page.data.year}</span>{/if}
+      {#if page.data.genre??}<span>{page.data.genre}</span>{/if}
+      <span>{page.data.tracks.size} tracks, {page.data.duration}</span>
+    </p>
+  </div>
+</article>

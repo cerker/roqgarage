@@ -1,0 +1,22 @@
+---
+layout: main
+---
+<h1>{page.title}</h1>
+{#insert /}
+<ul class="rnr-grid">
+  {#for id in page.data.albums}
+  {#let album=site.document(id)}
+  <li>
+    <a class="rnr-card" href="{album.url}">
+      {#if album.image}
+      <img class="rnr-cover" src="{album.image}" alt="" loading="lazy">
+      {#else}
+      <span class="rnr-cover rnr-cover-empty" aria-hidden="true">{album.title}</span>
+      {/if}
+      <span class="rnr-card-title">{album.title}</span>
+      {#if album.data.year??}<span class="rnr-card-meta">{album.data.year}</span>{/if}
+    </a>
+  </li>
+  {/let}
+  {/for}
+</ul>
