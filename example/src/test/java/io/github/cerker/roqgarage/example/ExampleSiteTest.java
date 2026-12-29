@@ -30,6 +30,13 @@ class ExampleSiteTest {
     }
 
     @Test
+    void standaloneFrameHasItsOwnLook() {
+        get("/").then().statusCode(200)
+                .body(containsString("class=\"rg-root\""))
+                .body(containsString("href=\"/roqgarage/roqgarage.css\""));
+    }
+
+    @Test
     void albumHasPlayableTracks() throws Exception {
         get("/albums/lumen-kontor/erste-schicht/").then().statusCode(200)
                 .body(containsString("<roqgarage-player"))

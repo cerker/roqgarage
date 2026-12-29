@@ -1,19 +1,22 @@
 ---
 layout: main
 ---
+{#head}{#include partials/roqgarage/head /}{/head}
+<div class="rg-content">
 <h1>{page.title}</h1>
 <div class="rg-text">{#insert /}</div>
 
 <section aria-labelledby="rg-albums">
-  <h2 id="rg-albums">Albums</h2>
+  <h2 id="rg-albums">{site.data.roqgarage.albums ?: 'Albums'}</h2>
   {#include partials/roqgarage/album-grid albums=site.collections.get('albums').sortBy('sortKey', false) /}
 </section>
 
 <section aria-labelledby="rg-artists">
-  <h2 id="rg-artists">Artists</h2>
+  <h2 id="rg-artists">{site.data.roqgarage.artists ?: 'Artists'}</h2>
   <ul class="rg-artists">
     {#for artist in site.collections.get('artists').sortBy('sortKey', false)}
     <li><a href="{artist.url}">{artist.title}</a></li>
     {/for}
   </ul>
 </section>
+</div>

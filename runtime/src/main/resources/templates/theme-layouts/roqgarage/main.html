@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="{site.data.lang ?: 'en'}">
+<html class="rg-root" lang="{site.data.lang ?: 'en'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page.title}{#if page.url != site.url} · {site.title}{/if}</title>
   {#if page.description}<meta name="description" content="{page.description}">{/if}
-  {#include partials/roqgarage/head /}
   {#insert head /}
 </head>
 <body class="rg-page">

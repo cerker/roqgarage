@@ -64,15 +64,59 @@ The MP3 files and the cover are published next to their album page.
 | `quarkus.roqgarage.layouts.album` | `roqgarage/album` | Layout of album pages |
 | `quarkus.roqgarage.layouts.track` | `roqgarage/track` | Layout of track pages |
 
+## Integration into an existing site
+
+Without further setup the music pages have a simple frame with its own look. To show them inside your site, create
+`templates/layouts/roqgarage/main.html` and name the layout of your site which provides the frame:
+
+```html
+---
+layout: default
+---
+{#insert /}
+```
+
+For the default theme of Roq this is `layout: roq-default/main`, with `<article class="page-content">` around
+`{#insert /}` for the spacing. The layout needs `{#insert head /}` in its `<head>`, as the layouts of Roq have.
+
+The pages then use the font and colors of your site, including its dark mode, and adapt to the width they get.
+
+**Accent color:** set these variables in the CSS of your site.
+
+```css
+:root {
+  --rg-accent: #0a6;
+  --rg-on-accent: #fff; /* the icon on the play button */
+}
+```
+
+More variables are listed in [roqgarage.css](runtime/src/main/resources/public/roqgarage/roqgarage.css). They also work
+for the simple frame.
+
+**Other languages:** set the texts in the front matter of `content/index.html`. All are optional.
+
+```yaml
+roqgarage:
+  albums: Alben
+  artists: Künstler
+  by: von            # by <artist>
+  from: aus          # from <album>
+  released: Erschienen
+  tracks: Titel      # 12 tracks
+  disc: CD
+  lyrics: Songtext
+  cover: Cover von   # Cover of <album>
+  play: Abspielen
+  pause: Anhalten
+  previous: Vorheriger Titel
+  next: Nächster Titel
+  seek: Position
+```
+
 ## Customization
 
-**Colors and font:** set the CSS variables listed at the top of
-[roqgarage.css](runtime/src/main/resources/public/roqgarage/roqgarage.css), such as `--rg-accent`.
-
-**Page frame:** create `templates/layouts/roqgarage/main.html` to replace the HTML around all pages with your own. Keep
-`{#include partials/roqgarage/head /}` in the head and `{#insert /}` where the content goes.
-
-**Single pages:** any other layout can be replaced the same way, for example `templates/layouts/roqgarage/album.html`.
+**Single pages:** any layout can be replaced by your own, for example with `templates/layouts/roqgarage/album.html`. Use
+`{#include partials/roqgarage/head /}` to load the stylesheet and the player.
 
 **Your own templates:** artists, albums and tracks are regular Roq collections.
 
@@ -106,7 +150,7 @@ It sends a bubbling `roqgarage-track` event when another track is selected.
 ./mvnw install
 ```
 
-runs all tests, including a check of the exported example site for broken links.
+runs all tests. They check the exported example site, and in `integration-tests` a site with the default theme of Roq.
 
 ```bash
 cd example && ../mvnw quarkus:dev

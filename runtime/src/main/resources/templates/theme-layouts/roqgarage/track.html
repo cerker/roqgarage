@@ -1,12 +1,14 @@
 ---
 layout: main
 ---
+{#head}{#include partials/roqgarage/head /}{/head}
+<div class="rg-content">
 {#let album=site.document(page.data.album)}
 <article class="rg-album">
   <div class="rg-sleeve">
     <a href="{album.url}">
       {#if album.image}
-      <img class="rg-cover" src="{album.image}" alt="Cover of {album.title}">
+      <img class="rg-cover" src="{album.image}" alt="{site.data.roqgarage.cover ?: 'Cover of'} {album.title}">
       {#else}
       <span class="rg-cover rg-cover-empty">{album.title}</span>
       {/if}
@@ -14,19 +16,20 @@ layout: main
   </div>
   <div class="rg-details">
     <h1>{page.title}</h1>
-    <p class="rg-by">from <a href="{album.url}">{album.title}</a> by {page.data.artist}</p>
+    <p class="rg-by">{site.data.roqgarage.from ?: 'from'} <a href="{album.url}">{album.title}</a> {site.data.roqgarage.by ?: 'by'} {page.data.artist}</p>
 
-    <roqgarage-player album="{album.title}" {#if album.image}artwork="{album.image}"{/if}>
+    <roqgarage-player {#include partials/roqgarage/player-labels /} album="{album.title}" {#if album.image}artwork="{album.image}"{/if}>
       <audio controls preload="none" src="{album.file(page.data.file)}" data-title="{page.title}" data-artist="{page.data.artist}" data-seconds="{page.data.seconds}"></audio>
     </roqgarage-player>
 
     {#insert /}
     {#if page.data.lyrics??}
     <section aria-labelledby="rg-lyrics">
-      <h2 id="rg-lyrics">Lyrics</h2>
+      <h2 id="rg-lyrics">{site.data.roqgarage.lyrics ?: 'Lyrics'}</h2>
       <p class="rg-lyrics">{page.data.lyrics}</p>
     </section>
     {/if}
   </div>
 </article>
 {/let}
+</div>

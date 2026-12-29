@@ -1,23 +1,25 @@
 ---
 layout: main
 ---
+{#head}{#include partials/roqgarage/head /}{/head}
+<div class="rg-content">
 <article class="rg-album">
   <div class="rg-sleeve">
     {#if page.image}
-    <img class="rg-cover" src="{page.image}" alt="Cover of {page.title}">
+    <img class="rg-cover" src="{page.image}" alt="{site.data.roqgarage.cover ?: 'Cover of'} {page.title}">
     {#else}
     <span class="rg-cover rg-cover-empty" aria-hidden="true">{page.title}</span>
     {/if}
   </div>
   <div class="rg-details">
     <h1>{page.title}</h1>
-    <p class="rg-by">by <a href="{site.document(page.data.artistPage).url}">{page.data.artist}</a></p>
+    <p class="rg-by">{site.data.roqgarage.by ?: 'by'} <a href="{site.document(page.data.artistPage).url}">{page.data.artist}</a></p>
 
-    <roqgarage-player album="{page.title}" {#if page.image}artwork="{page.image}"{/if}>
+    <roqgarage-player {#include partials/roqgarage/player-labels /} album="{page.title}" {#if page.image}artwork="{page.image}"{/if}>
       <ol class="rg-tracks">
         {#for track in page.data.tracks}
         {#if track.startsDisc}
-        <li class="rg-disc">Disc {track.disc}</li>
+        <li class="rg-disc">{site.data.roqgarage.disc ?: 'Disc'} {track.disc}</li>
         {/if}
         <li class="rg-track">
           <span class="rg-number">{track.number}</span>
@@ -34,9 +36,10 @@ layout: main
 
     {#insert /}
     <p class="rg-facts">
-      {#if page.data.year??}<span>Released {page.data.year}</span>{/if}
+      {#if page.data.year??}<span>{site.data.roqgarage.released ?: 'Released'} {page.data.year}</span>{/if}
       {#if page.data.genre??}<span>{page.data.genre}</span>{/if}
-      <span>{page.data.tracks.size} tracks, {page.data.duration}</span>
+      <span>{page.data.tracks.size} {site.data.roqgarage.tracks ?: 'tracks'}, {page.data.duration}</span>
     </p>
   </div>
 </article>
+</div>
