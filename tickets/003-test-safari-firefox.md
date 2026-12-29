@@ -1,15 +1,25 @@
 ---
 title: Test in Safari and Firefox
-status: open
+status: in progress
 created: 2026-12-29
 ---
 **Why:** the player and the pages have only been checked in Chromium.
 
 **Done when:**
-- [ ] Playing, seeking and auto-advance work in both browsers, with and without HTTP range requests
-- [ ] Light and dark mode look right, standalone and in the default theme of Roq
-- [ ] The layout works on an iPhone
-- [ ] The README names the oldest supported browsers
+- [x] Safari: playing, seeking and auto-advance work, with and without HTTP range requests
+- [x] Safari: light and dark mode look right, standalone and in the default theme of Roq
+- [ ] Firefox: playing, seeking and auto-advance work, with and without HTTP range requests
+- [ ] Firefox: light and dark mode look right, standalone and in the default theme of Roq
+- [ ] The layout and the player work on an iPhone
+- [x] The README names the oldest supported browsers
 
 **Notes:**
-- `color-mix()` and container queries need browsers from about 2023, `light-dark()` in the standalone frame from 2024.
+- 2026-12-29: tested in Safari 27.3.1 on macOS, automated with `safaridriver`. Safari must be closed before, because the
+  driver has to launch it itself. "Allow remote automation" must be on in the developer settings.
+- Safari could seek without range requests too, so the fallback of the player was not used there. Only short files on a
+  local server were tested.
+- Fixed: the native audio controls were visible until the script had run. The script now blocks rendering, like the
+  stylesheet does.
+- Seen once each and not reproduced in 22 further attempts: a track started at about 10 seconds instead of 0, and a click
+  on the play button of a track had no effect. The cause is unknown.
+- The supported versions in the README follow from the CSS features used. The oldest versions were not tested.

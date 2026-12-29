@@ -139,6 +139,8 @@ It sends a bubbling `roqgarage-track` event when another track is selected.
 
 ## Good to know
 
+- Supported browsers: Safari 16.2, Chrome and Edge 111, Firefox 113 or newer. The simple frame with its own look needs
+  Safari 17.5, Chrome and Edge 123, Firefox 120.
 - Published MP3 files can be downloaded by everyone.
 - Playback stops when a visitor opens another page, because pages are separate documents.
 - Your web server should support HTTP range requests, as nearly all do. Without them the player downloads the complete
