@@ -1,4 +1,4 @@
-name: Roq'n'Roll
+name: RoqGarage
 description: Publish albums, artists and tracks from the ID3 tags of your MP3 files, playable in the browser.
 metadata:
   keywords:
@@ -9,5 +9,5 @@ metadata:
   categories:
     - "web"
   config:
-    - "quarkus.roqnroll"
+    - "quarkus.roqgarage"
   status: "experimental"

@@ -1,13 +1,13 @@
 /**
- * <roqnroll-player>: turns the <audio> elements it contains into one playlist.
+ * <roqgarage-player>: turns the <audio> elements it contains into one playlist.
  *
  * It has no dependencies. Without JavaScript the native controls of each <audio> stay usable.
  *
  * Markup: each <audio src data-title data-artist data-seconds> is a track. When it is inside an <li>, that row gets
- * its own play button and the class "rnr-current" while selected.
+ * its own play button and the class "rg-current" while selected.
  * Attributes: album, artwork (for the media controls of the operating system) and label-play, label-pause,
  * label-previous, label-next, label-seek (to translate the buttons).
- * Event: "roqnroll-track" bubbles when another track is selected, with { index, title, artist, src } as detail.
+ * Event: "roqgarage-track" bubbles when another track is selected, with { index, title, artist, src } as detail.
  */
 const ICONS = {
   play: 'M7 4v16l13-8z',
@@ -31,7 +31,7 @@ function element(name, className, text) {
   return result;
 }
 
-class RoqnrollPlayer extends HTMLElement {
+class RoqGaragePlayer extends HTMLElement {
   /** The player that owns the sound and the media keys: starting one player pauses the others. */
   static active = null;
 
@@ -55,7 +55,7 @@ class RoqnrollPlayer extends HTMLElement {
     this.buildRowButtons();
     this.listen();
     this.select(0);
-    this.classList.add('rnr-ready');
+    this.classList.add('rg-ready');
   }
 
   disconnectedCallback() {
@@ -77,22 +77,22 @@ class RoqnrollPlayer extends HTMLElement {
   }
 
   buildControls() {
-    this.playButton = this.button('play', 'rnr-play', () => this.toggle());
-    this.nowPlaying = element('span', 'rnr-now');
-    this.time = element('span', 'rnr-time');
-    this.seek = element('input', 'rnr-seek');
+    this.playButton = this.button('play', 'rg-play', () => this.toggle());
+    this.nowPlaying = element('span', 'rg-now');
+    this.time = element('span', 'rg-time');
+    this.seek = element('input', 'rg-seek');
     Object.assign(this.seek, { type: 'range', min: 0, step: 1, value: 0 });
     this.seek.setAttribute('aria-label', this.label('seek'));
 
-    const controls = element('div', 'rnr-controls');
-    const line = element('div', 'rnr-line');
+    const controls = element('div', 'rg-controls');
+    const line = element('div', 'rg-line');
     line.append(this.nowPlaying, this.time);
-    const position = element('div', 'rnr-position');
+    const position = element('div', 'rg-position');
     position.append(line, this.seek);
     controls.append(this.playButton, position);
     if (this.tracks.length > 1) {
-      this.previousButton = this.button('previous', 'rnr-skip', () => this.skip(-1));
-      this.nextButton = this.button('next', 'rnr-skip', () => this.skip(1));
+      this.previousButton = this.button('previous', 'rg-skip', () => this.skip(-1));
+      this.nextButton = this.button('next', 'rg-skip', () => this.skip(1));
       controls.append(this.previousButton, this.nextButton);
     }
     this.prepend(controls);
@@ -101,7 +101,7 @@ class RoqnrollPlayer extends HTMLElement {
   buildRowButtons() {
     this.tracks.forEach((track, index) => {
       if (!track.row) return;
-      track.button = this.button('play', 'rnr-row-play', () => {
+      track.button = this.button('play', 'rg-row-play', () => {
         if (index === this.index) this.toggle();
         else this.play(index);
       });
@@ -152,7 +152,7 @@ class RoqnrollPlayer extends HTMLElement {
     this.seek.value = 0;
     this.showTime();
     this.showState();
-    this.dispatchEvent(new CustomEvent('roqnroll-track', {
+    this.dispatchEvent(new CustomEvent('roqgarage-track', {
       bubbles: true,
       detail: { index, title: track.title, artist: track.artist, src: track.src },
     }));
@@ -160,9 +160,9 @@ class RoqnrollPlayer extends HTMLElement {
 
   play(index = this.index) {
     if (index !== this.index) this.select(index);
-    if (RoqnrollPlayer.active !== this) {
-      RoqnrollPlayer.active?.audio.pause();
-      RoqnrollPlayer.active = this;
+    if (RoqGaragePlayer.active !== this) {
+      RoqGaragePlayer.active?.audio.pause();
+      RoqGaragePlayer.active = this;
     }
     this.connectMediaSession();
     // Rejected when the source changes before playback starts, or when the file can't be loaded
@@ -240,7 +240,7 @@ class RoqnrollPlayer extends HTMLElement {
     const text = `${formatTime(position)} / ${formatTime(Math.round(this.duration))}`;
     this.time.textContent = text;
     this.seek.setAttribute('aria-valuetext', text);
-    this.seek.style.setProperty('--rnr-progress', `${(100 * position) / this.seek.max}%`);
+    this.seek.style.setProperty('--rg-progress', `${(100 * position) / this.seek.max}%`);
   }
 
   showState() {
@@ -249,10 +249,10 @@ class RoqnrollPlayer extends HTMLElement {
     this.tracks.forEach((track, index) => {
       if (!track.row) return;
       const current = index === this.index;
-      track.row.classList.toggle('rnr-current', current);
+      track.row.classList.toggle('rg-current', current);
       this.setIcon(track.button, current && playing, track.title);
     });
-    if (RoqnrollPlayer.active === this && navigator.mediaSession) {
+    if (RoqGaragePlayer.active === this && navigator.mediaSession) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
     }
   }
@@ -290,4 +290,4 @@ class RoqnrollPlayer extends HTMLElement {
   }
 }
 
-customElements.define('roqnroll-player', RoqnrollPlayer);
+customElements.define('roqgarage-player', RoqGaragePlayer);

@@ -1,4 +1,4 @@
-package io.github.cerker.roqnroll.deployment;
+package io.github.cerker.roqgarage.deployment;
 
 import java.text.Normalizer;
 import java.time.DateTimeException;

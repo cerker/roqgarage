@@ -1,4 +1,4 @@
-package io.github.cerker.roqnroll.deployment;
+package io.github.cerker.roqgarage.deployment;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;

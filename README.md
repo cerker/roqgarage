@@ -1,4 +1,4 @@
-# Roq'n'Roll
+# RoqGarage
 
 A [Roq](https://iamroq.dev) plugin that turns a directory of MP3 files into a music site: a page for each artist, album
 and track, playable in the browser. Everything comes from the ID3 tags.
@@ -12,8 +12,8 @@ Add the plugin to a Roq site (Java 21+, built with Roq 2.2 and Quarkus 3.40):
 
 ```xml
 <dependency>
-    <groupId>io.github.cerker.roqnroll</groupId>
-    <artifactId>roqnroll</artifactId>
+    <groupId>io.github.cerker.roqgarage</groupId>
+    <artifactId>roqgarage</artifactId>
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
@@ -24,7 +24,7 @@ Create `content/index.html`:
 
 ```html
 ---
-layout: roqnroll/library
+layout: roqgarage/library
 title: My label
 ---
 <p>Welcome!</p>
@@ -58,21 +58,21 @@ The MP3 files and the cover are published next to their album page.
 
 | Property | Default | |
 |---|---|---|
-| `quarkus.roqnroll.dir` | `music` | Directory with the MP3 files, in the site directory |
-| `quarkus.roqnroll.track-pages` | `true` | Generate a page for each track |
-| `quarkus.roqnroll.layouts.artist` | `roqnroll/artist` | Layout of artist pages |
-| `quarkus.roqnroll.layouts.album` | `roqnroll/album` | Layout of album pages |
-| `quarkus.roqnroll.layouts.track` | `roqnroll/track` | Layout of track pages |
+| `quarkus.roqgarage.dir` | `music` | Directory with the MP3 files, in the site directory |
+| `quarkus.roqgarage.track-pages` | `true` | Generate a page for each track |
+| `quarkus.roqgarage.layouts.artist` | `roqgarage/artist` | Layout of artist pages |
+| `quarkus.roqgarage.layouts.album` | `roqgarage/album` | Layout of album pages |
+| `quarkus.roqgarage.layouts.track` | `roqgarage/track` | Layout of track pages |
 
 ## Customization
 
 **Colors and font:** set the CSS variables listed at the top of
-[roqnroll.css](runtime/src/main/resources/public/roqnroll/roqnroll.css), such as `--rnr-accent`.
+[roqgarage.css](runtime/src/main/resources/public/roqgarage/roqgarage.css), such as `--rg-accent`.
 
-**Page frame:** create `templates/layouts/roqnroll/main.html` to replace the HTML around all pages with your own. Keep
-`{#include partials/roqnroll/head /}` in the head and `{#insert /}` where the content goes.
+**Page frame:** create `templates/layouts/roqgarage/main.html` to replace the HTML around all pages with your own. Keep
+`{#include partials/roqgarage/head /}` in the head and `{#insert /}` where the content goes.
 
-**Single pages:** any other layout can be replaced the same way, for example `templates/layouts/roqnroll/album.html`.
+**Single pages:** any other layout can be replaced the same way, for example `templates/layouts/roqgarage/album.html`.
 
 **Your own templates:** artists, albums and tracks are regular Roq collections.
 
@@ -86,12 +86,12 @@ The MP3 files and the cover are published next to their album page.
 without JavaScript the native controls remain:
 
 ```html
-<roqnroll-player album="Album" label-play="Abspielen" label-pause="Anhalten">
+<roqgarage-player album="Album" label-play="Abspielen" label-pause="Anhalten">
   <audio controls preload="none" src="one.mp3" data-title="One" data-artist="Foo" data-seconds="180"></audio>
-</roqnroll-player>
+</roqgarage-player>
 ```
 
-It sends a bubbling `roqnroll-track` event when another track is selected.
+It sends a bubbling `roqgarage-track` event when another track is selected.
 
 ## Good to know
 

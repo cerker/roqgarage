@@ -1,4 +1,4 @@
-package io.github.cerker.roqnroll.deployment;
+package io.github.cerker.roqgarage.deployment;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -10,9 +10,9 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
-import io.github.cerker.roqnroll.deployment.MusicLibrary.Album;
-import io.github.cerker.roqnroll.deployment.MusicLibrary.Artist;
-import io.github.cerker.roqnroll.deployment.MusicLibrary.Track;
+import io.github.cerker.roqgarage.deployment.MusicLibrary.Album;
+import io.github.cerker.roqgarage.deployment.MusicLibrary.Artist;
+import io.github.cerker.roqgarage.deployment.MusicLibrary.Track;
 
 class MusicLibraryTest {
 
@@ -122,8 +122,8 @@ class MusicLibraryTest {
 
     @Test
     void formatsDurations() {
-        assertEquals("0:07", RoqnrollProcessor.duration(7));
-        assertEquals("1:00:01", RoqnrollProcessor.duration(3601));
+        assertEquals("0:07", RoqGarageProcessor.duration(7));
+        assertEquals("1:00:01", RoqGarageProcessor.duration(3601));
     }
 
     private static Album onlyAlbum(TrackTags... files) {

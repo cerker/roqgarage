@@ -1,13 +1,13 @@
-package io.github.cerker.roqnroll.deployment;
+package io.github.cerker.roqgarage.deployment;
 
 import io.quarkus.runtime.annotations.ConfigPhase;
 import io.quarkus.runtime.annotations.ConfigRoot;
 import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;
 
-@ConfigMapping(prefix = "quarkus.roqnroll")
+@ConfigMapping(prefix = "quarkus.roqgarage")
 @ConfigRoot(phase = ConfigPhase.BUILD_TIME)
-public interface RoqnrollConfig {
+public interface RoqGarageConfig {
 
     /**
      * The directory (in the Roq site directory) which contains the MP3 files. Sub-directories are scanned too.
@@ -30,19 +30,19 @@ public interface RoqnrollConfig {
         /**
          * The layout of the artist pages.
          */
-        @WithDefault("roqnroll/artist")
+        @WithDefault("roqgarage/artist")
         String artist();
 
         /**
          * The layout of the album pages.
          */
-        @WithDefault("roqnroll/album")
+        @WithDefault("roqgarage/album")
         String album();
 
         /**
          * The layout of the track pages.
          */
-        @WithDefault("roqnroll/track")
+        @WithDefault("roqgarage/track")
         String track();
     }
 }

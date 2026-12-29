@@ -1,4 +1,4 @@
-package io.github.cerker.roqnroll.example;
+package io.github.cerker.roqgarage.example;
 
 import static io.restassured.RestAssured.get;
 import static org.hamcrest.Matchers.containsString;
@@ -32,7 +32,7 @@ class ExampleSiteTest {
     @Test
     void albumHasPlayableTracks() throws Exception {
         get("/albums/lumen-kontor/erste-schicht/").then().statusCode(200)
-                .body(containsString("<roqnroll-player"))
+                .body(containsString("<roqgarage-player"))
                 .body(containsString("src=\"/albums/lumen-kontor/erste-schicht/01-stechuhr.mp3\""))
                 .body(containsString("Released 2024"));
 

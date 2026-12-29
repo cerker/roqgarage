@@ -2,12 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>io.github.cerker.roqnroll</groupId>
-        <artifactId>roqnroll-parent</artifactId>
+        <groupId>io.github.cerker.roqgarage</groupId>
+        <artifactId>roqgarage-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
-    <artifactId>roqnroll-example</artifactId>
-    <name>Roq'n'Roll - Example site</name>
+    <artifactId>roqgarage-example</artifactId>
+    <name>RoqGarage - Example site</name>
 
     <dependencies>
         <dependency>
@@ -16,8 +16,8 @@
             <version>${roq.version}</version>
         </dependency>
         <dependency>
-            <groupId>io.github.cerker.roqnroll</groupId>
-            <artifactId>roqnroll</artifactId>
+            <groupId>io.github.cerker.roqgarage</groupId>
+            <artifactId>roqgarage</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>

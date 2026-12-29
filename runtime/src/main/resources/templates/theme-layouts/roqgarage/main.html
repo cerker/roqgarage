@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page.title}{#if page.url != site.url} · {site.title}{/if}</title>
   {#if page.description}<meta name="description" content="{page.description}">{/if}
-  {#include partials/roqnroll/head /}
+  {#include partials/roqgarage/head /}
   {#insert head /}
 </head>
-<body class="rnr-page">
-  <header class="rnr-header">
-    <a class="rnr-brand" href="{site.url}">{site.title}</a>
+<body class="rg-page">
+  <header class="rg-header">
+    <a class="rg-brand" href="{site.url}">{site.title}</a>
   </header>
-  <main class="rnr-main">
+  <main class="rg-main">
     {#insert /}
   </main>
 </body>

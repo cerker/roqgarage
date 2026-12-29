@@ -1,4 +1,4 @@
-package io.github.cerker.roqnroll.deployment;
+package io.github.cerker.roqgarage.deployment;
 
 import static io.quarkiverse.roq.frontmatter.deployment.util.RoqFrontMatterLayoutUtils.getIncludeFilter;
 import static io.quarkiverse.tools.stringpaths.StringPaths.toUnixPath;
@@ -21,9 +21,9 @@ import java.util.stream.Stream;
 
 import org.jboss.logging.Logger;
 
-import io.github.cerker.roqnroll.deployment.MusicLibrary.Album;
-import io.github.cerker.roqnroll.deployment.MusicLibrary.Artist;
-import io.github.cerker.roqnroll.deployment.MusicLibrary.Track;
+import io.github.cerker.roqgarage.deployment.MusicLibrary.Album;
+import io.github.cerker.roqgarage.deployment.MusicLibrary.Artist;
+import io.github.cerker.roqgarage.deployment.MusicLibrary.Track;
 import io.quarkiverse.roq.deployment.items.RoqProjectBuildItem;
 import io.quarkiverse.roq.frontmatter.deployment.items.assemble.RoqFrontMatterAttachment;
 import io.quarkiverse.roq.frontmatter.deployment.items.assemble.RoqFrontMatterRawPageBuildItem;
@@ -44,11 +44,11 @@ import io.vertx.core.json.JsonObject;
  * Turns the music directory into Roq pages. Pages, files and links go through the regular Roq pipeline, so the result
  * is plain HTML with audio files next to it.
  */
-class RoqnrollProcessor {
+class RoqGarageProcessor {
 
-    private static final Logger LOG = Logger.getLogger(RoqnrollProcessor.class);
+    private static final Logger LOG = Logger.getLogger(RoqGarageProcessor.class);
 
-    private static final String FEATURE = "roqnroll";
+    private static final String FEATURE = "roqgarage";
     private static final String ARTISTS = "artists";
     private static final String ALBUMS = "albums";
     private static final String TRACKS = "tracks";
@@ -63,7 +63,7 @@ class RoqnrollProcessor {
     }
 
     @BuildStep
-    void generatePages(RoqnrollConfig config,
+    void generatePages(RoqGarageConfig config,
             RoqSiteConfig siteConfig,
             RoqProjectBuildItem roqProject,
             RoqFrontMatterAvailableLayoutsBuildItem layouts,
@@ -71,7 +71,7 @@ class RoqnrollProcessor {
             BuildProducer<RoqFrontMatterRawPageBuildItem> pages) {
         final Path musicDir = roqProject.fromLocalRoqDir(config.dir());
         if (musicDir == null || !Files.isDirectory(musicDir)) {
-            LOG.warnf("Roq'n'Roll has nothing to publish: there is no '%s' directory in the site directory", config.dir());
+            LOG.warnf("RoqGarage has nothing to publish: there is no '%s' directory in the site directory", config.dir());
             return;
         }
         RoqProjectBuildItem.watchDirRecursively(musicDir, watchedFiles);
@@ -82,7 +82,7 @@ class RoqnrollProcessor {
         for (Artist artist : library.artists()) {
             producer.artist(artist);
         }
-        LOG.infof("Roq'n'Roll found %d artists, %d albums and %d tracks in '%s'", library.artists().size(),
+        LOG.infof("RoqGarage found %d artists, %d albums and %d tracks in '%s'", library.artists().size(),
                 library.artists().stream().mapToInt(a -> a.albums().size()).sum(),
                 library.artists().stream().flatMap(a -> a.albums().stream()).mapToInt(a -> a.tracks().size()).sum(),
                 config.dir());
@@ -119,7 +119,7 @@ class RoqnrollProcessor {
 
     private static final class PageProducer {
 
-        private final RoqnrollConfig config;
+        private final RoqGarageConfig config;
         private final RoqSiteConfig siteConfig;
         private final String siteDir;
         private final RoqFrontMatterAvailableLayoutsBuildItem layouts;
@@ -127,7 +127,7 @@ class RoqnrollProcessor {
         private final Set<Path> sharedDirectories;
         private final DateTimeFormatter dateFormat;
 
-        PageProducer(RoqnrollConfig config, RoqSiteConfig siteConfig, RoqProjectBuildItem roqProject,
+        PageProducer(RoqGarageConfig config, RoqSiteConfig siteConfig, RoqProjectBuildItem roqProject,
                 RoqFrontMatterAvailableLayoutsBuildItem layouts, BuildProducer<RoqFrontMatterRawPageBuildItem> pages,
                 Set<Path> sharedDirectories) {
             this.config = config;
