@@ -1,5 +1,7 @@
 # RoqGarage
 
+[![Build](https://github.com/cerker/roqgarage/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/cerker/roqgarage/actions/workflows/build.yml)
+
 A [Roq](https://iamroq.dev) plugin that turns a directory of MP3 files into a music site: a page for each artist, album
 and track, playable in the browser. Everything comes from the ID3 tags.
 
@@ -177,7 +179,8 @@ It sends a bubbling `roqgarage-track` event when another track is selected.
 ./mvnw install
 ```
 
-runs all tests. They check the exported example site, and in `integration-tests` a site with the default theme of Roq.
+runs all tests, as GitHub does for every push and pull request. They check the exported example site, and in
+`integration-tests` a site with the default theme of Roq.
 
 ```bash
 cd example && ../mvnw quarkus:dev
