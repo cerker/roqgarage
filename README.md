@@ -76,8 +76,30 @@ layout: default
 {#insert /}
 ```
 
-For the default theme of Roq this is `layout: roq-default/main`, with `<article class="page-content">` around
-`{#insert /}` for the spacing. The layout needs `{#insert head /}` in its `<head>`, as the layouts of Roq have.
+The layout needs `{#insert head /}` in its `<head>`, where the stylesheet and the player are loaded.
+
+These work with the themes of Roq:
+
+| Theme | `layout` | Around `{#insert /}` |
+|---|---|---|
+| Default | `roq-default/main` | `<article class="page-content">` for the spacing |
+| The Code | `roq-the-code/main` | |
+| Linktree | `roq-linktree/page` | |
+| Resume | `roq-base/default` | see below |
+
+The layouts of the Resume theme don't pass on `head`, so use the base layout of Roq with the classes of the theme.
+The music pages stay light there, because the switch for the dark mode is only part of the resume page:
+
+```html
+---
+layout: roq-base/default
+---
+<div class="min-h-dvh bg-main text-body dark:bg-main-dark dark:text-body-dark">
+  <main class="container mx-auto max-w-7xl p-5">
+    {#insert /}
+  </main>
+</div>
+```
 
 The pages then use the font and colors of your site, including its dark mode, and adapt to the width they get.
 

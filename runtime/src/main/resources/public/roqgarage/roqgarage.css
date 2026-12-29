@@ -60,11 +60,10 @@
 .rg-card-meta { display: block; color: var(--rg-muted); font-size: 0.875rem; }
 .rg-artists { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 
-.rg-cover { display: block; width: 100%; margin: 0; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: var(--rg-surface); }
+.rg-cover { display: block; box-sizing: border-box; width: 100%; margin: 0; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: var(--rg-surface); }
 .rg-cover-empty {
   display: grid;
   place-items: center;
-  box-sizing: border-box;
   padding: 1rem;
   color: var(--rg-muted);
   text-align: center;
