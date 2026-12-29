@@ -18,7 +18,7 @@ Add the plugin to a Roq site (Java 21+, built with Roq 2.2 and Quarkus 3.40):
 </dependency>
 ```
 
-Put your files into `music/`, next to `content/`. Sub-directories can be organized as you like.
+Put your files into `music/`, next to `content/`. Subdirectories can be organized as you like.
 
 Create `content/index.html`:
 
@@ -66,7 +66,7 @@ The MP3 files and the cover are published next to their album page.
 
 ## Integration into an existing site
 
-Without further setup the music pages have a simple frame with its own look. To show them inside your site, create
+Without further setup, the music pages have a simple frame with its own look. To show them inside your site, create
 `templates/layouts/roqgarage/main.html` and name the layout of your site which provides the frame:
 
 ```html
@@ -88,7 +88,7 @@ These work with the themes of Roq:
 | Resume | `roq-base/default` | see below |
 
 The layouts of the Resume theme don't pass on `head`, so use the base layout of Roq with the classes of the theme.
-The music pages stay light there, because the switch for the dark mode is only part of the resume page:
+The music pages stay light there, because the switch for the dark mode is only part of the résumé page:
 
 ```html
 ---

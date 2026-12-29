@@ -186,7 +186,7 @@ public record MusicLibrary(List<Artist> artists) {
     private static String uniqueSlug(String name, String fallback, Set<String> used) {
         String slug = StringPaths.slugify(toAscii(name), false, false).toLowerCase(Locale.ROOT);
         if (slug.isBlank() || slug.equals("-")) {
-            // Names without any latin letter or digit
+            // Names without any Latin letter or digit
             slug = fallback + "-" + Integer.toHexString(key(name).hashCode());
         }
         String unique = slug;

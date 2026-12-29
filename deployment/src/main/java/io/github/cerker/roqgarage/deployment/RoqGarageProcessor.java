@@ -224,7 +224,7 @@ class RoqGarageProcessor {
         }
 
         private ConfiguredCollection collection(String id, String layout) {
-            // A collection of the site configuration wins, so hand-written documents can be added to it
+            // A collection of the site configuration wins, so handwritten documents can be added to it
             return siteConfig.collections().stream().filter(c -> c.id().equals(id)).findFirst()
                     // Release dates may be in the future: an album without its page would leave dead links
                     .orElseGet(() -> new ConfiguredCollection(id, false, false, true, layout,

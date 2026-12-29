@@ -10,7 +10,7 @@ import io.smallrye.config.WithDefault;
 public interface RoqGarageConfig {
 
     /**
-     * The directory (in the Roq site directory) which contains the MP3 files. Sub-directories are scanned too.
+     * The directory (in the Roq site directory) which contains the MP3 files. Subdirectories are scanned too.
      */
     @WithDefault("music")
     String dir();
