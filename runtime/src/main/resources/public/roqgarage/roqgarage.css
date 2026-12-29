@@ -109,6 +109,11 @@ roqgarage-player { display: block; }
 .rg-line { display: flex; justify-content: space-between; gap: 1rem; }
 .rg-now { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .rg-time { flex: none; }
+/* On phones the time goes below the title, which would be cut off otherwise */
+@container (max-width: 26rem) {
+  .rg-line { display: block; }
+  .rg-now, .rg-time { display: block; }
+}
 .rg-play, .rg-skip, .rg-row-play {
   flex: none;
   display: grid;
@@ -144,6 +149,6 @@ roqgarage-player { display: block; }
   background: linear-gradient(to right, var(--rg-accent, currentColor) var(--rg-progress, 0%), var(--rg-line) 0) center / 100% 4px no-repeat;
   cursor: pointer;
 }
-.rg-seek::-webkit-slider-thumb { appearance: none; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--rg-accent, currentColor); }
+.rg-seek::-webkit-slider-thumb { appearance: none; box-shadow: none; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--rg-accent, currentColor); }
 .rg-seek::-moz-range-thumb { width: 0.875rem; height: 0.875rem; border: 0; border-radius: 50%; background: var(--rg-accent, currentColor); }
 .rg-page :focus-visible, roqgarage-player :focus-visible { outline: 2px solid var(--rg-accent, currentColor); outline-offset: 2px; }

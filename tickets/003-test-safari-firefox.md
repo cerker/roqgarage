@@ -10,7 +10,8 @@ created: 2026-12-29
 - [x] Safari: light and dark mode look right, standalone and in the default theme of Roq
 - [ ] Firefox: playing, seeking and auto-advance work, with and without HTTP range requests
 - [ ] Firefox: light and dark mode look right, standalone and in the default theme of Roq
-- [ ] The layout and the player work on an iPhone
+- [x] The layout and the player work on an iPhone (simulator)
+- [ ] On a real iPhone: playback with the screen locked, controls on the lock screen, silent switch
 - [x] The README names the oldest supported browsers
 
 **Notes:**
@@ -23,3 +24,6 @@ created: 2026-12-29
 - Seen once each and not reproduced in 22 further attempts: a track started at about 10 seconds instead of 0, and a click
   on the play button of a track had no effect. The cause is unknown.
 - The supported versions in the README follow from the CSS features used. The oldest versions were not tested.
+- 2026-12-29: tested in Safari on a simulated iPhone 17 with iOS 27.0: playing, tapping and dragging the seek bar,
+  auto-advance, with and without range requests, portrait and landscape, light and dark mode, and the default theme.
+- Fixed: on phones even short track titles were cut off in the player. The time is below the title now.
