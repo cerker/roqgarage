@@ -9,6 +9,12 @@
     <artifactId>roqgarage-integration-tests</artifactId>
     <name>RoqGarage - Integration tests</name>
 
+    <properties>
+        <!-- Not part of a release -->
+        <skipPublishing>true</skipPublishing>
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>io.quarkiverse.roq</groupId>

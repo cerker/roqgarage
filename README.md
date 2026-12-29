@@ -164,6 +164,8 @@ starts the example site. To export it to `example/target/roq`:
 cd example && ../mvnw package && java -jar target/quarkus-app/quarkus-run.jar
 ```
 
+[RELEASING.md](RELEASING.md) describes how to publish a new version.
+
 The music and covers of the example are synthesized for this project; artists and titles are fictional.
 
 [jaudiotagger](https://bitbucket.org/ijabz/jaudiotagger) (LGPL) reads the tags. It is a build-time dependency and is
