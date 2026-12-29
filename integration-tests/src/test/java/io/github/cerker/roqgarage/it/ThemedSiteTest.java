@@ -50,6 +50,15 @@ class ThemedSiteTest {
     }
 
     @Test
+    void tracksCanBeDownloaded() {
+        final String link = "href=\"/albums/ada-morn/salt-letters/02-paper-boats.mp3\" download=\"02 Ada Morn - Paper Boats.mp3\"";
+        get("/albums/ada-morn/salt-letters/").then()
+                .body(containsString(link + " aria-label=\"Herunterladen: Paper Boats\""));
+        get("/albums/ada-morn/salt-letters/paper-boats/").then()
+                .body(containsString(link + ">Herunterladen</a>"));
+    }
+
+    @Test
     void thereAreNoBrokenLinks() {
         assertEquals(Map.of(), RoqLinks.checkAll(checker -> checker.checkRemoteLinks(false)));
     }

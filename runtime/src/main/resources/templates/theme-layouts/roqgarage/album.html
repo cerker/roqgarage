@@ -30,6 +30,9 @@ layout: main
             {#if track.guest}<span class="rg-guest">{track.artist}</span>{/if}
           </span>
           <span class="rg-duration">{track.duration}</span>
+          {#if track.getValue('download')}
+          <a class="rg-download" href="{page.file(track.file)}" download="{track.download}" aria-label="{texts.getString('download') ?: 'Download'}: {track.title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg></a>
+          {/if}
           <audio controls preload="none" src="{page.file(track.file)}" data-title="{track.title}" data-artist="{track.artist}" data-seconds="{track.seconds}"></audio>
         </li>
         {/let}

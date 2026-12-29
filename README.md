@@ -60,6 +60,7 @@ The MP3 files and the cover are published next to their album page.
 |---|---|---|
 | `quarkus.roqgarage.dir` | `music` | Directory with the MP3 files, in the site directory |
 | `quarkus.roqgarage.track-pages` | `true` | Generate a page for each track |
+| `quarkus.roqgarage.downloads` | `false` | Show links to download the tracks |
 | `quarkus.roqgarage.layouts.artist` | `roqgarage/artist` | Layout of artist pages |
 | `quarkus.roqgarage.layouts.album` | `roqgarage/album` | Layout of album pages |
 | `quarkus.roqgarage.layouts.track` | `roqgarage/track` | Layout of track pages |
@@ -133,6 +134,7 @@ roqgarage:
   previous: Vorheriger Titel
   next: Nächster Titel
   seek: Position
+  download: Herunterladen
 ```
 
 ## Customization
@@ -163,7 +165,8 @@ It sends a bubbling `roqgarage-track` event when another track is selected.
 
 - Supported browsers: Safari 16.2, Chrome and Edge 111, Firefox 113 or newer. The simple frame with its own look needs
   Safari 17.5, Chrome and Edge 123, Firefox 120.
-- Published MP3 files can be downloaded by everyone.
+- Published MP3 files can be downloaded by everyone, even without download links. They keep all their tags, so check them
+  for private comments. With download links visitors get names like `01 Artist - Title.mp3`.
 - Playback stops when a visitor opens another page, because pages are separate documents.
 - Your web server should support HTTP range requests, as nearly all do. Without them the player downloads the complete
   file before it seeks.

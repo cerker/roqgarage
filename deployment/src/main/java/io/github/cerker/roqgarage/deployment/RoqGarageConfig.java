@@ -22,6 +22,12 @@ public interface RoqGarageConfig {
     boolean trackPages();
 
     /**
+     * Show links to download the tracks. The MP3 files are published in any case, with all their tags.
+     */
+    @WithDefault("false")
+    boolean downloads();
+
+    /**
      * Layouts of the generated pages.
      */
     Layouts layouts();

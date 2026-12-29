@@ -94,6 +94,9 @@ roqgarage-player { display: block; }
 }
 .rg-track audio { grid-column: 1 / -1; width: 100%; margin-top: 0.5rem; }
 .rg-ready .rg-track { grid-template-columns: 2.25rem 1.75rem minmax(0, 1fr) auto; }
+/* In a column of its own, which only exists when there are downloads */
+.rg-download { grid-area: 1 / 4; }
+.rg-ready .rg-download { grid-column: 5; }
 .rg-disc { padding: 1.25rem 0.5rem 0.375rem; color: var(--rg-muted); font-size: 0.875rem; font-weight: 600; }
 .rg-number, .rg-duration, .rg-time { color: var(--rg-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .rg-number { text-align: right; }
@@ -113,7 +116,7 @@ roqgarage-player { display: block; }
   .rg-line { display: block; }
   .rg-now, .rg-time { display: block; }
 }
-.rg-play, .rg-skip, .rg-row-play {
+.rg-play, .rg-skip, .rg-row-play, .rg-track .rg-download {
   flex: none;
   display: grid;
   place-items: center;
@@ -133,9 +136,9 @@ roqgarage-player { display: block; }
   background: var(--rg-accent, color-mix(in srgb, currentColor 14%, transparent));
   color: var(--rg-on-accent, var(--rg-text));
 }
-.rg-controls .rg-skip:hover, .rg-track .rg-row-play:hover { background: none; color: var(--rg-accent, var(--rg-text)); }
+.rg-controls .rg-skip:hover, .rg-track .rg-row-play:hover, .rg-track .rg-download:hover { background: none; color: var(--rg-accent, var(--rg-text)); }
 .rg-controls .rg-skip:disabled { opacity: 0.35; cursor: default; color: var(--rg-text); }
-.rg-controls svg, .rg-row-play svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.rg-controls svg, .rg-row-play svg, .rg-download svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .rg-seek {
   --rg-progress: 0%; /* set by the player */
   appearance: none;

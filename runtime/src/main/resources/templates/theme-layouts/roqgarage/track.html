@@ -21,6 +21,9 @@ layout: main
     <roqgarage-player {#include partials/roqgarage/player-labels /} album="{album.title}" {#if album.image}artwork="{album.image}"{/if}>
       <audio controls preload="none" src="{album.file(page.data.file)}" data-title="{page.title}" data-artist="{page.data.artist}" data-seconds="{page.data.seconds}"></audio>
     </roqgarage-player>
+    {#if page.data.getValue('download')}
+    <p class="rg-facts"><a href="{album.file(page.data.file)}" download="{page.data.download}">{texts.getString('download') ?: 'Download'}</a></p>
+    {/if}
 
     {#insert}{/insert}
     {#if page.data.getValue('lyrics')}

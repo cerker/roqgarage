@@ -64,6 +64,12 @@ class ExampleSiteTest {
     }
 
     @Test
+    void downloadLinksAreOffByDefault() {
+        get("/albums/lumen-kontor/erste-schicht/").then().body(not(containsString(" download=")));
+        get("/albums/lumen-kontor/erste-schicht/stechuhr/").then().body(not(containsString(" download=")));
+    }
+
+    @Test
     void trackPageHasLyrics() {
         get("/albums/lumen-kontor/spatdienst/flurlicht-feat-ada-morn/").then().statusCode(200)
                 .body(containsString("Das Licht im Flur"));

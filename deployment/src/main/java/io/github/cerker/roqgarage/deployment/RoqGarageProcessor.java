@@ -172,6 +172,9 @@ class RoqGarageProcessor {
                         .put("seconds", track.seconds())
                         .put("duration", duration(track.seconds()))
                         .put("file", file);
+                if (config.downloads()) {
+                    data.put("download", downloadName(album, track, i + 1));
+                }
                 if (config.trackPages()) {
                     data.put("page", track(path, album, track, data));
                 }
@@ -251,9 +254,22 @@ class RoqGarageProcessor {
 
     /** Numbered in album order, so a downloaded album is sorted, and always unique in the album. */
     private static String fileName(Album album, Track track, int position) {
-        final int number = track.number() == 0 ? position : track.number();
-        final String prefix = album.multiDisc() ? track.disc() + "-%02d-".formatted(number) : "%02d-".formatted(number);
-        return prefix + track.slug() + ".mp3";
+        return numberPrefix(album, track, position) + "-" + track.slug() + ".mp3";
+    }
+
+    /** The name visitors get when they download a track, without characters which are not allowed in file names. */
+    static String downloadName(Album album, Track track, int position) {
+        final String name = (track.artist() + " - " + track.title())
+                .replaceAll("[/\\\\:|]", "-")
+                .replaceAll("[*?\"<>]", "")
+                .replaceAll("[\\s\\p{Cntrl}]+", " ")
+                .strip();
+        return numberPrefix(album, track, position) + " " + name + ".mp3";
+    }
+
+    private static String numberPrefix(Album album, Track track, int position) {
+        final String number = "%02d".formatted(track.number() == 0 ? position : track.number());
+        return album.multiDisc() ? track.disc() + "-" + number : number;
     }
 
     static String duration(int seconds) {
