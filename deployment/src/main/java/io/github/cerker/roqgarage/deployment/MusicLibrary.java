@@ -38,7 +38,7 @@ public record MusicLibrary(List<Artist> artists) {
             .thenComparing(TrackTags::relativePath);
 
     private static final Comparator<Album> NEWEST_FIRST = Comparator
-            .comparing((Album a) -> a.date().orElse(LocalDate.MIN), Comparator.reverseOrder())
+            .comparing((Album a) -> a.date().orElse(LocalDate.MIN)).reversed()
             .thenComparing(a -> key(a.title()));
 
     public record Artist(String name, String slug, List<Album> albums) {

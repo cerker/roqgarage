@@ -1,3 +1,4 @@
+{@java.util.List<io.quarkiverse.roq.frontmatter.runtime.model.DocumentPage> albums}
 {! Expects albums: a list of album pages !}
 <ul class="rg-grid">
   {#for album in albums}
@@ -9,7 +10,7 @@
       <span class="rg-cover rg-cover-empty" aria-hidden="true">{album.title}</span>
       {/if}
       <span class="rg-card-title">{album.title}</span>
-      <span class="rg-card-meta">{album.data.artist}{#if album.data.year??} · {album.data.year}{/if}</span>
+      <span class="rg-card-meta">{album.data.artist}{#if album.data.getValue('year')} · {album.data.year}{/if}</span>
     </a>
   </li>
   {/for}

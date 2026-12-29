@@ -1,6 +1,9 @@
+{@io.quarkiverse.roq.frontmatter.runtime.model.Site site}
 {! The texts of the player, as attributes of <roqgarage-player> !}
-label-play="{site.data.roqgarage.play ?: 'Play'}"
-label-pause="{site.data.roqgarage.pause ?: 'Pause'}"
-label-previous="{site.data.roqgarage.previous ?: 'Previous track'}"
-label-next="{site.data.roqgarage.next ?: 'Next track'}"
-label-seek="{site.data.roqgarage.seek ?: 'Position'}"
+{#let texts=site.data.getJsonObject('roqgarage')}
+label-play="{texts.getString('play') ?: 'Play'}"
+label-pause="{texts.getString('pause') ?: 'Pause'}"
+label-previous="{texts.getString('previous') ?: 'Previous track'}"
+label-next="{texts.getString('next') ?: 'Next track'}"
+label-seek="{texts.getString('seek') ?: 'Position'}"
+{/let}

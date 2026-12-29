@@ -1,10 +1,10 @@
 /**
- * <roqgarage-player>: turns the <audio> elements it contains into one playlist.
+ * The element <roqgarage-player> turns the <audio> elements it contains into one playlist.
  *
  * It has no dependencies. Without JavaScript the native controls of each <audio> stay usable.
  *
- * Markup: each <audio src data-title data-artist data-seconds> is a track. When it is inside an <li>, that row gets
- * its own play button and the class "rg-current" while selected.
+ * Markup: each <audio src data-title data-artist data-seconds> is a track. The <li> around a track gets its own play
+ * button and the class "rg-current" while selected.
  * Attributes: album, artwork (for the media controls of the operating system) and label-play, label-pause,
  * label-previous, label-next, label-seek (to translate the buttons).
  * Event: "roqgarage-track" bubbles when another track is selected, with { index, title, artist, src } as detail.
@@ -29,6 +29,20 @@ function element(name, className, text) {
   result.className = className;
   if (text) result.textContent = text;
   return result;
+}
+
+async function download(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP status ${response.status}`);
+  return response.blob();
+}
+
+function setMediaAction(action, handler) {
+  try {
+    navigator.mediaSession.setActionHandler(action, handler);
+  } catch {
+    // Not every browser supports every action
+  }
 }
 
 class RoqGaragePlayer extends HTMLElement {
@@ -67,7 +81,7 @@ class RoqGaragePlayer extends HTMLElement {
     return this.getAttribute(`label-${name}`) ?? LABELS[name];
   }
 
-  button(icon, className, onClick) {
+  createButton(icon, className, onClick) {
     const button = element('button', className);
     button.type = 'button';
     button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg>`;
@@ -77,7 +91,7 @@ class RoqGaragePlayer extends HTMLElement {
   }
 
   buildControls() {
-    this.playButton = this.button('play', 'rg-play', () => this.toggle());
+    this.playButton = this.createButton('play', 'rg-play', () => this.toggle());
     this.nowPlaying = element('span', 'rg-now');
     this.time = element('span', 'rg-time');
     this.seek = element('input', 'rg-seek');
@@ -91,8 +105,8 @@ class RoqGaragePlayer extends HTMLElement {
     position.append(line, this.seek);
     controls.append(this.playButton, position);
     if (this.tracks.length > 1) {
-      this.previousButton = this.button('previous', 'rg-skip', () => this.skip(-1));
-      this.nextButton = this.button('next', 'rg-skip', () => this.skip(1));
+      this.previousButton = this.createButton('previous', 'rg-skip', () => this.skip(-1));
+      this.nextButton = this.createButton('next', 'rg-skip', () => this.skip(1));
       controls.append(this.previousButton, this.nextButton);
     }
     this.prepend(controls);
@@ -101,7 +115,7 @@ class RoqGaragePlayer extends HTMLElement {
   buildRowButtons() {
     this.tracks.forEach((track, index) => {
       if (!track.row) return;
-      track.button = this.button('play', 'rg-row-play', () => {
+      track.button = this.createButton('play', 'rg-row-play', () => {
         if (index === this.index) this.toggle();
         else this.play(index);
       });
@@ -189,7 +203,7 @@ class RoqGaragePlayer extends HTMLElement {
     } else if (audio.seekable.length && audio.seekable.end(audio.seekable.length - 1) > 0) {
       audio.currentTime = seconds;
     } else {
-      this.seekInCopy(seconds);
+      void this.seekInCopy(seconds);
     }
   }
 
@@ -213,9 +227,7 @@ class RoqGaragePlayer extends HTMLElement {
     if (this.copying === track) return;
     this.copying = track;
     try {
-      const response = await fetch(track.src);
-      if (!response.ok) throw new Error(`HTTP status ${response.status}`);
-      const copy = await response.blob();
+      const copy = await download(track.src);
       if (this.copying !== track) return;
       const playing = !this.audio.paused;
       const position = this.pendingSeek;
@@ -273,20 +285,11 @@ class RoqGaragePlayer extends HTMLElement {
       album: this.getAttribute('album') ?? '',
       artwork: artwork ? [{ src: new URL(artwork, document.baseURI).href }] : [],
     });
-    const actions = {
-      play: () => this.play(),
-      pause: () => this.audio.pause(),
-      previoustrack: this.index > 0 ? () => this.skip(-1) : null,
-      nexttrack: this.index < this.tracks.length - 1 ? () => this.skip(1) : null,
-      seekto: (details) => this.seekTo(details.seekTime),
-    };
-    for (const [action, handler] of Object.entries(actions)) {
-      try {
-        navigator.mediaSession.setActionHandler(action, handler);
-      } catch {
-        // Not every browser supports every action
-      }
-    }
+    setMediaAction('play', () => this.play());
+    setMediaAction('pause', () => this.audio.pause());
+    setMediaAction('previoustrack', this.index > 0 ? () => this.skip(-1) : null);
+    setMediaAction('nexttrack', this.index < this.tracks.length - 1 ? () => this.skip(1) : null);
+    setMediaAction('seekto', (details) => this.seekTo(details.seekTime));
   }
 }
 

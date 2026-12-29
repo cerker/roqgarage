@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page.title}{#if page.url != site.url} · {site.title}{/if}</title>
   {#if page.description}<meta name="description" content="{page.description}">{/if}
-  {#insert head /}
+  {#insert head}{/insert}
 </head>
 <body class="rg-page">
   <header class="rg-header">
     <a class="rg-brand" href="{site.url}">{site.title}</a>
   </header>
   <main class="rg-main">
-    {#insert /}
+    {#insert}{/insert}
   </main>
 </body>
 </html>

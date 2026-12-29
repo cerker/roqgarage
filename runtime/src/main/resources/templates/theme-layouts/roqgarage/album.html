@@ -3,43 +3,47 @@ layout: main
 ---
 {#head}{#include partials/roqgarage/head /}{/head}
 <div class="rg-content">
+{#let texts=site.data.getJsonObject('roqgarage') tracks=page.data.getJsonArray('tracks')}
 <article class="rg-album">
   <div class="rg-sleeve">
     {#if page.image}
-    <img class="rg-cover" src="{page.image}" alt="{site.data.roqgarage.cover ?: 'Cover of'} {page.title}">
+    <img class="rg-cover" src="{page.image}" alt="{texts.getString('cover') ?: 'Cover of'} {page.title}">
     {#else}
     <span class="rg-cover rg-cover-empty" aria-hidden="true">{page.title}</span>
     {/if}
   </div>
   <div class="rg-details">
     <h1>{page.title}</h1>
-    <p class="rg-by">{site.data.roqgarage.by ?: 'by'} <a href="{site.document(page.data.artistPage).url}">{page.data.artist}</a></p>
+    <p class="rg-by">{texts.getString('by') ?: 'by'} <a href="{site.document(page.data.getString('artistPage')).url}">{page.data.artist}</a></p>
 
     <roqgarage-player {#include partials/roqgarage/player-labels /} album="{page.title}" {#if page.image}artwork="{page.image}"{/if}>
       <ol class="rg-tracks">
-        {#for track in page.data.tracks}
+        {#for i in tracks.size}
+        {#let track=tracks.getJsonObject(i_index)}
         {#if track.startsDisc}
-        <li class="rg-disc">{site.data.roqgarage.disc ?: 'Disc'} {track.disc}</li>
+        <li class="rg-disc">{texts.getString('disc') ?: 'Disc'} {track.disc}</li>
         {/if}
         <li class="rg-track">
           <span class="rg-number">{track.number}</span>
           <span class="rg-title">
-            {#if track.page??}<a href="{site.document(track.page).url}">{track.title}</a>{#else}{track.title}{/if}
+            {#if track.getValue('page')}<a href="{site.document(track.getString('page')).url}">{track.title}</a>{#else}{track.title}{/if}
             {#if track.guest}<span class="rg-guest">{track.artist}</span>{/if}
           </span>
           <span class="rg-duration">{track.duration}</span>
           <audio controls preload="none" src="{page.file(track.file)}" data-title="{track.title}" data-artist="{track.artist}" data-seconds="{track.seconds}"></audio>
         </li>
+        {/let}
         {/for}
       </ol>
     </roqgarage-player>
 
-    {#insert /}
+    {#insert}{/insert}
     <p class="rg-facts">
-      {#if page.data.year??}<span>{site.data.roqgarage.released ?: 'Released'} {page.data.year}</span>{/if}
-      {#if page.data.genre??}<span>{page.data.genre}</span>{/if}
-      <span>{page.data.tracks.size} {site.data.roqgarage.tracks ?: 'tracks'}, {page.data.duration}</span>
+      {#if page.data.getValue('year')}<span>{texts.getString('released') ?: 'Released'} {page.data.year}</span>{/if}
+      {#if page.data.getValue('genre')}<span>{page.data.genre}</span>{/if}
+      <span>{tracks.size} {texts.getString('tracks') ?: 'tracks'}, {page.data.duration}</span>
     </p>
   </div>
 </article>
+{/let}
 </div>

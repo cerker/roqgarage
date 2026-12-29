@@ -4,10 +4,11 @@ layout: main
 {#head}{#include partials/roqgarage/head /}{/head}
 <div class="rg-content">
 <h1>{page.title}</h1>
-{#insert /}
+{#insert}{/insert}
+{#let albums=page.data.getJsonArray('albums')}
 <ul class="rg-grid">
-  {#for id in page.data.albums}
-  {#let album=site.document(id)}
+  {#for i in albums.size}
+  {#let album=site.document(albums.getString(i_index))}
   <li>
     <a class="rg-card" href="{album.url}">
       {#if album.image}
@@ -16,10 +17,11 @@ layout: main
       <span class="rg-cover rg-cover-empty" aria-hidden="true">{album.title}</span>
       {/if}
       <span class="rg-card-title">{album.title}</span>
-      {#if album.data.year??}<span class="rg-card-meta">{album.data.year}</span>{/if}
+      {#if album.data.getValue('year')}<span class="rg-card-meta">{album.data.year}</span>{/if}
     </a>
   </li>
   {/let}
   {/for}
 </ul>
+{/let}
 </div>

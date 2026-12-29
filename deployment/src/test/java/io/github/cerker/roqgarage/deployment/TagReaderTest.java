@@ -9,6 +9,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Objects;
 
 import org.jaudiotagger.audio.AudioFile;
 import org.jaudiotagger.audio.AudioFileIO;
@@ -33,7 +34,7 @@ class TagReaderTest {
     @BeforeEach
     void copyUntaggedFile() throws Exception {
         mp3 = dir.resolve("silence.mp3");
-        try (InputStream in = getClass().getResourceAsStream("/silence.mp3")) {
+        try (InputStream in = Objects.requireNonNull(getClass().getResourceAsStream("/silence.mp3"))) {
             Files.copy(in, mp3, StandardCopyOption.REPLACE_EXISTING);
         }
     }
