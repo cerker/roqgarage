@@ -8,6 +8,8 @@ and track, playable in the browser. Everything comes from the ID3 tags.
 The result is a static site. The tags are read at build time. In the browser there is only HTML, one CSS file and one
 small script without dependencies, so it works on any web server and next to any frontend framework.
 
+**[See the example site](https://cerker.github.io/roqgarage/)**
+
 ## Usage
 
 Add the plugin to a Roq site (Java 21+, built with Roq 2.2 and Quarkus 3.40):
@@ -170,6 +172,7 @@ It sends a bubbling `roqgarage-track` event when another track is selected.
 - Published MP3 files can be downloaded by everyone, even without download links. They keep all their tags, so check them
   for private comments. With download links visitors get names like `01 Artist - Title.mp3`.
 - Playback stops when a visitor opens another page, because pages are separate documents.
+- To publish the site in a subdirectory, build it with `-Dquarkus.http.root-path=/<directory>`.
 - Your web server should support HTTP range requests, as nearly all do. Without them the player downloads the complete
   file before it seeks.
 

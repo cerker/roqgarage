@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Don't interrupt the publishing of the example site
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -26,3 +27,45 @@ jobs:
           java-version: 21
           cache: maven
       - run: ./mvnw -B -ntp verify
+
+  example-site:
+    needs: build
+    if: github.event_name == 'push' && github.repository == 'cerker/roqgarage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Build the plugin
+        run: ./mvnw -B -ntp install -DskipTests
+      - name: Export the example site
+        working-directory: example
+        run: |
+          ../mvnw -B -ntp clean package -DskipTests \
+            -Dquarkus.http.root-path=/roqgarage \
+            -Dsite.url=https://cerker.github.io \
+            -Dquarkus.roqgarage.downloads=true
+          java -jar target/quarkus-app/quarkus-run.jar
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: example/target/roq
+
+  publish:
+    needs: example-site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
